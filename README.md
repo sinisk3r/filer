@@ -1,17 +1,14 @@
 # Filer
 
-A free, small Mac menu bar app that files new downloads into folders by your rules. Everything runs on this Mac: no account, no limits, no network use.
+A free, small Mac menu bar app that files your downloads into folders by your rules. Everything runs on your Mac: no account, no limits, no network use.
 
-## What it does
-
-- Files downloads by name, type, age or the text inside them
+- Files by name, type, age or the text inside
 - Reads scans and photos, using Apple's text recognition
-- Rechecks file age every 30 minutes ("move screenshots after 7 days")
-- Watches any number of folders, with no monthly limit
-- Moves exact copies to `Filed/Duplicates`
-- Finds a document by the words inside it
+- Finds a document later by the words inside it
+- Moves exact copies to a Duplicates folder
+- Never deletes or overwrites, and every move can be undone
 
-## Install
+## Quick start
 
 Needs macOS 14 or later and Apple's command line tools (`xcode-select --install`).
 
@@ -23,49 +20,34 @@ mkdir -p ~/Applications && cp -R build/Filer.app ~/Applications/
 open ~/Applications/Filer.app
 ```
 
-Filer starts paused, with starter rules in `~/.config/filer/rules.json`. Edit them, run `preview`, then choose **Start filing** in the menu and allow access to the folders. To open it at login, add it in System Settings > General > Login Items.
+Filer starts paused, with starter rules in `~/.config/filer/rules.json`. See what would move, without moving anything:
 
-Don't run it on the same folders as another file sorter such as Hazel or Forel.
+```sh
+~/Applications/Filer.app/Contents/MacOS/Filer preview
+```
 
-## Use
+When it looks right, choose **Start filing** in the menu.
 
-Menu bar icon: start or pause, find a document, see recent files, undo the last one, edit rules. It starts paused.
+## Guides
 
-Command line: `build/Filer.app/Contents/MacOS/Filer` with `preview` (shows what would move, moves nothing), `run`, `undo`, `find car policy` or `check` (tests the rules file).
+- [Setup](docs/SETUP.md): install, start, update, remove, fix problems
+- [Writing rules](docs/RULES.md): every option, with examples
+- [CLAUDE.md](CLAUDE.md): for AI agents. Open this folder in Claude Code or a similar tool and ask it to suggest rules for you
 
-## Rules
+## Commands
 
-`~/.config/filer/rules.json`. The first matching rule wins, so order matters. Changes apply on the next run.
-
-| Key | Meaning |
+| Command | Does |
 |---|---|
-| `watch` | Folders to look in (top level only) |
-| `ext` | Allowed file types |
-| `nameMatches` | Pattern in the file name, without its extension |
-| `textMatches` | Pattern in the text inside |
-| `nameOrTextMatches` | Pattern in either |
-| `olderThanDays` | Wait this long. Until then, no later rule can take the file |
-| `moveTo` | Destination; `{year}` and `{month}` come from the file's creation date |
+| `preview` | Shows what would move. Moves nothing |
+| `run` | Files everything that matches now, even if the app is paused |
+| `undo` | Puts the last file back |
+| `find car policy` | Lists documents containing all those words |
+| `check` | Checks the rules file |
 
-All conditions in a rule must be true. A misspelt key or bad pattern stops all filing and shows a warning, so a mistake can't move the wrong files.
+## Privacy
 
-## Safety
-
-It never deletes or overwrites. Every move is recorded and can be undone, and an undone file is left alone afterwards. Folders, hidden files and unfinished downloads are not touched.
-
-History and the text used for search are in `~/Library/Application Support/Filer`, readable only by you. That includes text from bank and insurance documents.
-
-## Limits
-
-- Password-protected PDFs are matched by name only
-- Spreadsheets are matched by name only
-- Scanned PDFs: the first 3 pages are read
-- After a rebuild, macOS may ask again for folder access, because the app has no Apple developer signature
+History and the text used for search are kept in `~/Library/Application Support/Filer`, readable only by your account. That includes text from the documents you file.
 
 ## License
 
-MIT
-
-## Build and test
-
-`./build.sh`, then `tests/run.sh` and `tests/live.sh` (both use throwaway folders).
+[MIT](LICENSE): free to use, change and share.
