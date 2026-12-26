@@ -1,0 +1,29 @@
+{
+  "duplicates": "~/Documents/Filed/Duplicates",
+  "searchFolders": ["~/Documents/Filed"],
+  "rules": [
+    { "name": "Screenshots", "watch": ["~/Desktop", "~/Downloads"], "ext": ["png", "jpg", "mov", "mp4"],
+      "nameMatches": "^screen ?(shot|recording)", "olderThanDays": 7, "moveTo": "~/Pictures/Screenshots/{year}-{month}" },
+    { "name": "Statements by name", "watch": ["~/Downloads"], "ext": ["pdf", "xls", "xlsx", "csv"],
+      "nameMatches": "statement|passbook", "moveTo": "~/Documents/Filed/Statements/{year}" },
+    { "name": "Statements", "watch": ["~/Downloads"], "ext": ["pdf"],
+      "textMatches": "(credit\\s+card|account|bank)\\s+statement|statement\\s+of\\s+account|my\\s+credit\\s+card\\s+details", "moveTo": "~/Documents/Filed/Statements/{year}" },
+    { "name": "Insurance by name", "watch": ["~/Downloads"], "ext": ["pdf", "doc", "docx", "jpg", "jpeg", "png", "heic"],
+      "nameMatches": "insur(ance|er)|(?<!privacy[ _-])(?<![a-z])policy(?![a-z])|mediclaim", "moveTo": "~/Documents/Filed/Insurance" },
+    { "name": "Insurance", "watch": ["~/Downloads"], "ext": ["pdf", "jpg", "jpeg", "png", "heic"],
+      "textMatches": "insurance\\s+(policy|plan|company)|general\\s+insurance|certificate\\s+of\\s+insurance|policy\\s+schedule|sum\\s+insured", "moveTo": "~/Documents/Filed/Insurance" },
+    { "name": "Tax and salary", "watch": ["~/Downloads"], "ext": ["pdf", "doc", "docx", "xls", "xlsx", "jpg", "jpeg", "png"],
+      "nameMatches": "form[ _-]?16|26as|(pay|salary)[ _-]?slip|(?<![a-z])itr(?![a-z])|offer[ _-]?letter|relieving", "moveTo": "~/Documents/Filed/Tax and salary/{year}" },
+    { "name": "Medical", "watch": ["~/Downloads"], "ext": ["pdf", "jpg", "jpeg", "png", "heic"],
+      "nameOrTextMatches": "prescription|discharge\\s+summary|lab(oratory)?\\s+report|diagnostic\\s+report", "moveTo": "~/Documents/Filed/Medical/{year}" },
+    { "name": "Invoices by name", "watch": ["~/Downloads"], "ext": ["pdf", "doc", "docx", "xls", "xlsx", "jpg", "jpeg", "png", "heic"],
+      "nameMatches": "invoice|receipt|(?<![a-z])bill(?![a-z])", "moveTo": "~/Documents/Filed/Invoices/{year}" },
+    { "name": "Invoices", "watch": ["~/Downloads"], "ext": ["pdf", "jpg", "jpeg", "png", "heic"],
+      "textMatches": "tax\\s+invoice|invoice\\s*(no|number|date)|payment\\s+receipt|bill\\s+of\\s+supply", "moveTo": "~/Documents/Filed/Invoices/{year}" },
+    { "name": "Agreements", "watch": ["~/Downloads"], "ext": ["pdf", "doc", "docx"],
+      "nameMatches": "agreement|contract|(?<![a-z])(deed|nda|mou)(?![a-z])", "moveTo": "~/Documents/Filed/Agreements" },
+    { "name": "Work", "watch": ["~/Downloads"], "ext": ["pdf", "doc", "docx", "xls", "xlsx", "csv", "ppt", "pptx", "html"],
+      "nameMatches": "(?<![a-z])(sop|minutes|proposal|project[ _-]?plan)(?![a-z])", "moveTo": "~/Documents/Filed/Work" },
+    { "name": "Installers", "watch": ["~/Downloads"], "ext": ["dmg", "pkg"], "olderThanDays": 2, "moveTo": "~/Downloads/Installers" }
+  ]
+}
