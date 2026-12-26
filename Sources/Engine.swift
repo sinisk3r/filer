@@ -126,11 +126,12 @@ final class Engine {
         }
     }
 
-    /// Puts the last filed file back.
-    static func undo() throws -> Move? {
+    /// Puts a filed file back: the last one, or the one with this id.
+    @discardableResult
+    static func undo(id: String? = nil) throws -> Move? {
         try Store.locked {
             var moves = try Store.moves()
-            guard let i = moves.lastIndex(where: { !$0.undone }) else { return nil }
+            guard let i = moves.lastIndex(where: { !$0.undone && (id == nil || $0.id == id) }) else { return nil }
             let m = moves[i], fm = FileManager.default
             guard fm.fileExists(atPath: m.to), inode(m.to) == m.inode else {
                 throw ConfigError(description: "\(m.to) was moved, changed or deleted since; put it back by hand")

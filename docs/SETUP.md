@@ -39,15 +39,17 @@ filer preview    # what would move, and where? Moves nothing
 
 ## 4. Start
 
-Choose **Start filing** in the menu. macOS asks for access to the folders your rules use; allow them. Files already in those folders are sorted too, not only new ones.
+Click the tray icon and choose **Start filing**. **Up next** shows the same preview as the command. macOS asks for access to the folders your rules use; allow them. Files already in those folders are sorted too, not only new ones.
 
 To open Filer at login, add it in System Settings > General > Login Items.
 
 Don't run Filer on the same folders as another file sorter, such as Hazel or Forel.
 
+Filer follows the system's light or dark mode. To fix one, use the **…** menu.
+
 ## Update
 
-Quit Filer from its menu, then:
+Quit Filer from its **…** menu, then:
 
 ```sh
 git pull && ./build.sh
@@ -65,8 +67,8 @@ Quit Filer, then delete `~/Applications/Filer.app`, `~/.config/filer` and `~/Lib
 
 | What you see | What to do |
 |---|---|
-| Warning triangle in the menu bar | Open the menu to read the problem. Usually the rules file; run `filer check` |
+| Warning triangle in the menu bar | Click it to read the problem. Usually the rules file; run `filer check` |
 | Nothing moves | Check that it isn't paused, then run `filer preview` |
 | `preview` works but the app moves nothing | Allow Filer under System Settings > Privacy & Security > Files and Folders |
-| A file went to the wrong place | **Undo last** in the menu. That file is then left alone |
+| A file went to the wrong place | On the Home screen, use **Put back** (the curved arrow) next to the file. That file is then left alone |
 | A password-protected PDF stays put | It can only be matched by name |

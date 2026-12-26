@@ -1,4 +1,5 @@
-# Filer
+<p align="center"><img src="assets/logo.png" width="128" alt="Filer logo: a sheet settling into a tray"></p>
+<h1 align="center">Filer</h1>
 
 A free, small Mac menu bar app that files your downloads into folders by your rules. Everything runs on your Mac: no account, no limits, no network use.
 
@@ -7,6 +8,11 @@ A free, small Mac menu bar app that files your downloads into folders by your ru
 - Finds a document later by the words inside it
 - Moves exact copies to a Duplicates folder
 - Never deletes or overwrites, and every move can be undone
+
+<p align="center">
+<img src="assets/home-light.png" width="300" alt="Home screen in light mode, showing recently filed documents">
+<img src="assets/home-dark.png" width="300" alt="Home screen in dark mode">
+</p>
 
 ## Quick start
 
@@ -26,7 +32,7 @@ Filer starts paused, with starter rules in `~/.config/filer/rules.json`. See wha
 ~/Applications/Filer.app/Contents/MacOS/Filer preview
 ```
 
-When it looks right, choose **Start filing** in the menu.
+When it looks right, click the tray icon in the menu bar and choose **Start filing**.
 
 ## Guides
 

@@ -19,13 +19,13 @@ Rules are in `~/.config/filer/rules.json`. Filer reads the file again on every r
 ```
 
 - `duplicates`: where a file goes when an identical one is already in the rule's destination folder
-- `searchFolders`: where **Find a document** looks, including subfolders
+- `searchFolders`: where **Find** looks, including subfolders
 
 ## Rule keys
 
 | Key | Needed | Meaning |
 |---|---|---|
-| `name` | Recommended | Shown in the menu, preview and history |
+| `name` | Recommended | Shown in the window, preview and history |
 | `watch` | Yes | Folders to look in. Top level only, not subfolders |
 | `moveTo` | Yes | Destination, created if missing |
 | `ext` | One of these four | Allowed file types, without the dot |

@@ -7,6 +7,11 @@ func expand(_ path: String) -> String {
     path == "~" || path.hasPrefix("~/") ? home + path.dropFirst(1) : path
 }
 
+/// The path as people write it, with ~ for the home folder.
+func short(_ path: String) -> String {
+    path.hasPrefix(home) ? "~" + path.dropFirst(home.count) : path
+}
+
 struct ConfigError: Error, CustomStringConvertible {
     let description: String
 }

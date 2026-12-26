@@ -35,13 +35,20 @@ If a file was sorted wrongly, `$F undo` puts back the most recent one. It then l
 | `Sources/Engine.swift` | Matching, moving, undo, search |
 | `Sources/TextReader.swift` | Text from PDFs, scans, photos and documents |
 | `Sources/Store.swift` | History, paused state, search text |
-| `Sources/App.swift` | Menu bar app |
+| `Sources/App.swift` | Menu bar icon and its window |
+| `Sources/UI/Theme.swift` | All colours, spacing and motion |
+| `Sources/UI/Components.swift` | Buttons, file rows, the orb |
+| `Sources/UI/Model.swift` | Folder watching and the state the screens show |
+| `Sources/UI/Screens.swift` | The screens. To add one, add a case to `Screen` and its view in `RootView.page` |
+| `tools/` | Draws the logo and pictures of every screen |
 | `Sources/main.swift` | Command line |
 
 - Run `./build.sh`, then `tests/run.sh` and `tests/live.sh`. All must pass. They use throwaway folders and can run at the same time.
 - `FILER_HOME` and `FILER_DAYS_AHEAD` exist for the tests only.
 - Never delete or overwrite a user's file.
 - Never let a bad rules file fall back to a looser match: stop and report it.
+- The interface is calm: violet accent, soft springs and fades. Take colours and motion from `Theme.swift`, honour Reduce Motion, and check light and dark with `tools/snapshots.sh <folder>`.
+- Never do file work on the main thread. Opening a folder can wait on a macOS permission question.
 - No network use and no outside packages.
 - This repo is public. Keep personal rules, names and documents out of it.
 - When behaviour changes, update `README.md` and `docs/`.

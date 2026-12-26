@@ -4,7 +4,6 @@ let args = Array(CommandLine.arguments.dropFirst())
 /// Kept here because NSApplication holds its delegate weakly: a local one is
 /// freed as soon as the app starts.
 let controller = App()
-func short(_ p: String) -> String { p.hasPrefix(home) ? "~" + p.dropFirst(home.count) : p }
 
 do {
     switch args.first {
